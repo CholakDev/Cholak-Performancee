@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GARAGE | CHOLAK PERFORMANCE</title>
+<meta name="description" content="Преміальний тюнинг автомобілів у Дубаї. Карбонові обвіси, чіп-тюнинг, пошив салону. Офіційні партнери Mansory, Brabus. Перетворюємо авто на витвір мистецтва.">
+<meta name="keywords" content="tuning dubai, luxury cars, brabus, mansory, cholak performance, carbon fiber, chip tuning, rolls royce tuning">
+<meta name="author" content="Cholak Performance">
+
+<link rel="icon" type="image/png" href="img/favicon.jpg">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="CHOLAK PERFORMANCE | Luxury Tuning">
+<meta property="og:description" content="Інженерне мистецтво для обраних. Повний цикл тюнингу: від карбону до чіп-тюнингу.">
+<meta property="og:url" content="https://cholak.ae"> <meta property="og:image" content="img/preview-cover.jpg"> <meta property="og:site_name" content="Cholak Performance">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+    <header class="header">
+    <div class="container header-flex">
+        
+        <a href="index.html" class="brand-logo">
+            <div class="brand-title">CHOLAK</div>
+            <div class="brand-subtitle">
+                PERFORMANCE
+                <span class="brand-stripes">
+                    <span class="stripe stripe-dark"></span>
+                    <span class="stripe stripe-gold"></span>
+                </span>
+            </div>
+        </a>
+
+        <div class="burger-menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <nav class="navbar">
+            <a href="index.html" class="nav-link">ГОЛОВНА</a>
+            <a href="garage.html" class="nav-link">АВТОПАРК</a>
+            <a href="services.html" class="nav-link">ПОСЛУГИ</a> 
+            <a href="contacts.html" class="nav-link">КОНТАКТИ</a>
+        </nav>
+
+        <a href="contacts.html" class="btn-header desktop-btn">ЗАБРОНЮВАТИ</a>
+        
+    </div>
+</header>
+    <section class="garage-header">
+        <div class="garage-bg"></div>
+        <div class="container">
+            <h1 class="garage-title">HALL OF <span class="text-gold">FAME</span></h1>
+            <p class="garage-subtitle">Колекція реалізованих амбіцій</p>
+        </div>
+    </section>
+
+    <section class="garage-section">
+        <div class="container">
+            
+            <div class="garage-filters">
+                <button class="filter-btn active" data-filter="all">ALL PROJECTS</button>
+                <button class="filter-btn" data-filter="exclusive">EXCLUSIVE</button>
+                <button class="filter-btn" data-filter="sport">SPORT & SUPERCAR</button>
+                <button class="filter-btn" data-filter="suv">LUXURY SUV</button>
+            </div>
+
+            <div class="garage-grid" id="car-grid">
+                </div>
+
+        </div>
+    </section>
+
+    <div id="car-modal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-body">
+                <div class="modal-gallery">
+                    <button class="slider-arrow prev-btn"><i class="fa-solid fa-chevron-left"></i></button>
+                    <img id="modal-img" src="" alt="Car Detail">
+                    <button class="slider-arrow next-btn"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+                <div class="modal-info">
+                    <h2 id="modal-title">PROJECT NAME</h2>
+                    <p id="modal-model" class="modal-subtitle">Car Model</p>
+                    <div class="modal-specs">
+                        <div class="spec-box"><i class="fa-solid fa-gauge-high"></i> <span id="modal-hp">0 HP</span></div>
+                        <div class="spec-box"><i class="fa-solid fa-stopwatch"></i> <span id="modal-sec">0s</span></div>
+                        <div class="spec-box"><i class="fa-solid fa-bolt"></i> <span id="modal-speed">0 km/h</span></div>
+                    </div>
+                    <p id="modal-desc" class="modal-description">...</p>
+                    <div class="modal-actions">
+                        <div class="price-tag" id="modal-price">ВАРТІСТЬ ЗА ЗАПИТОМ</div>
+                        <a href="contacts.html" class="btn-primary modal-btn">ЗАМОВИТИ ПРОЄКТ</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer-section" id="footer">
+    <div class="footer-bg-text">CHOLAK</div>
+
+    <div class="container">
+        <div class="footer-wrapper">
+            
+            <div class="footer-left">
+                <div class="footer-brand-block">
+                    <h2>CHOLAK <span>PERFORMANCE</span></h2>
+                    <p class="footer-slogan">Де інженерія стає мистецтвом.</p>
+                </div>
+
+                <div class="map-display">
+                    <div class="map-overlay"></div> <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3610.178523326402!2d55.27218771500953!3d25.18719888390088!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f682829c85c07%3A0xa5eda9fb3c93b69d!2sBusiness%20Bay%20-%20Dubai%20-%20United%20Arab%20Emirates!5e0!3m2!1sen!2sua!4v1648043642145!5m2!1sen!2sua" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                    <div class="map-status">
+                        <span class="status-dot"></span> LIVE LOCATION
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-right">
+                
+                <div class="footer-nav-group">
+                    <h4>НАВІГАЦІЯ</h4>
+                    <ul>
+                        <li><a href="index.html">Головна</a></li>
+                        <li><a href="garage.html">Автопарк</a></li>
+                        <li><a href="Сайт машины.html#process">Процес</a></li>
+                        <li><a href="services.html">Послуги</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-nav-group">
+                    <h4>ГАРАЖ</h4>
+                    <ul>
+                        <li><a href="garage.html">Exclusive Projects</a></li>
+                        <li><a href="services.html">Sport Line</a></li>
+                        <li><a href="services.html">Carbon Kits</a></li>
+                        <li><a href="services.html">Interior</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-contact-group">
+                    <h4>CONTACT US</h4>
+                    <ul class="contact-list">
+                        <li>
+                            <i class="fa-solid fa-location-arrow"></i>
+                            <div>
+                                <span>Dubai, Business Bay</span>
+                                <span class="sub-text">The Oberoi Tower, 2401</span>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-phone"></i>
+                            <a href="tel:+971501234567">+971 50 123 4567</a>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-envelope"></i>
+                            <a href="mailto:info@cholak.ae">info@cholak.ae</a>
+                        </li>
+                    </ul>
+
+                    <div class="social-buttons">
+                        <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-btn"><i class="fa-brands fa-telegram"></i></a>
+                        <a href="#" class="social-btn"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>© 2026 CHOLAK PERFORMANCE. Designed for Speed.</p>
+        </div>
+    </div>
+</footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
