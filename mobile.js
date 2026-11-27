@@ -1,4 +1,5 @@
-/* Mobile navigation and accessible controls for the original CHOLAK UI. */
+/* Mobile interaction layer for CHOLAK PERFORMANCE.
+   The original script.js navigation handler is removed on mobile-preview to avoid double toggling. */
 (() => {
   const burger = document.querySelector('.burger-menu');
   const nav = document.querySelector('.navbar');
@@ -17,6 +18,7 @@
     burger.classList.toggle('active', open);
     nav.classList.toggle('active', open);
     document.body.classList.toggle('menu-open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
     burger.setAttribute('aria-expanded', String(open));
     burger.setAttribute('aria-label', open ? 'Закрити меню' : 'Відкрити меню');
   };
@@ -29,44 +31,34 @@
       toggleMenu();
     }
   });
-  nav.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => setMenu(false));
-  });
+  nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
   document.addEventListener('click', (event) => {
     if (nav.classList.contains('active') && !nav.contains(event.target) && !burger.contains(event.target)) setMenu(false);
   });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
-      if (nav.classList.contains('active')) {
-        setMenu(false);
-        burger.focus();
-      }
-      if (modal && modal.classList.contains('open') && typeof window.closeModal === 'function') window.closeModal();
+      if (nav.classList.contains('active')) { setMenu(false); burger.focus(); }
+      if (modal?.classList.contains('open') && typeof window.closeModal === 'function') window.closeModal();
     }
   });
 
+  // Cards already use the original inline openModal(index) handler; only add keyboard access.
   const enhanceCards = () => {
     document.querySelectorAll('#car-grid .car-card').forEach((card) => {
       if (card.dataset.mobileEnhanced) return;
       card.dataset.mobileEnhanced = 'true';
       card.setAttribute('tabindex', '0');
       card.setAttribute('role', 'button');
-      const title = card.querySelector('.car-model')?.textContent?.trim() || 'Автомобіль';
-      card.setAttribute('aria-label', 'Відкрити деталі: ' + title);
+      card.setAttribute('aria-label', 'Відкрити деталі: ' + (card.querySelector('.car-model')?.textContent?.trim() || 'Автомобіль'));
       card.addEventListener('keydown', (event) => {
         if (event.target !== card) return;
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          card.click();
-        }
+        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); card.click(); }
       });
     });
   };
-  enhanceCards();
   const grid = document.getElementById('car-grid');
-  if (grid && 'MutationObserver' in window) {
-    new MutationObserver(enhanceCards).observe(grid, { childList: true });
-  }
+  enhanceCards();
+  if (grid && 'MutationObserver' in window) new MutationObserver(enhanceCards).observe(grid, { childList: true });
 
   if (close) {
     close.setAttribute('role', 'button');
@@ -79,11 +71,8 @@
       }
     });
   }
-
-  const prev = document.querySelector('.prev-btn');
-  const next = document.querySelector('.next-btn');
-  if (prev) prev.setAttribute('aria-label', 'Попереднє фото');
-  if (next) next.setAttribute('aria-label', 'Наступне фото');
+  document.querySelector('.prev-btn')?.setAttribute('aria-label', 'Попереднє фото');
+  document.querySelector('.next-btn')?.setAttribute('aria-label', 'Наступне фото');
 
   const gallery = document.querySelector('.modal-gallery');
   if (gallery) {
@@ -98,21 +87,16 @@
       const dx = event.changedTouches[0].clientX - startX;
       const dy = event.changedTouches[0].clientY - startY;
       if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
-      const control = dx < 0 ? next : prev;
-      if (control) control.click();
+      (dx < 0 ? document.querySelector('.next-btn') : document.querySelector('.prev-btn'))?.click();
     }, { passive: true });
   }
-
-  if (modal && 'MutationObserver' in window) {
-    new MutationObserver(() => {
-      const isOpen = modal.classList.contains('open');
-      modal.setAttribute('aria-hidden', String(!isOpen));
-      if (isOpen) close?.focus();
-    }).observe(modal, { attributes: true, attributeFilter: ['class'] });
+  if (modal) {
     modal.setAttribute('aria-hidden', 'true');
+    new MutationObserver(() => {
+      const open = modal.classList.contains('open');
+      modal.setAttribute('aria-hidden', String(!open));
+      if (open) close?.focus();
+    }).observe(modal, { attributes: true, attributeFilter: ['class'] });
   }
-
-  document.querySelectorAll('.filter-btn').forEach((button) => {
-    button.setAttribute('type', 'button');
-  });
+  document.querySelectorAll('.filter-btn').forEach((button) => button.setAttribute('type', 'button'));
 })();
