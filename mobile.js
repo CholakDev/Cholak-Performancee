@@ -1,1 +1,118 @@
-const toggle=document.querySelector('.menu-toggle'),panel=document.querySelector('.nav-panel'),backdrop=document.querySelector('.menu-backdrop');function menu(open){toggle.setAttribute('aria-expanded',String(open));panel.classList.toggle('open',open);backdrop.classList.toggle('show',open);document.body.classList.toggle('menu-open',open)}toggle.addEventListener('click',()=>menu(toggle.getAttribute('aria-expanded')!=='true'));backdrop.addEventListener('click',()=>menu(false));panel.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu(false)));document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.garage-grid article').forEach(c=>c.hidden=b.dataset.filter!=='all'&&c.dataset.category!==b.dataset.filter)}));
+/* Mobile navigation and accessible controls for the original CHOLAK UI. */
+(() => {
+  const burger = document.querySelector('.burger-menu');
+  const nav = document.querySelector('.navbar');
+  const modal = document.getElementById('car-modal');
+  const close = document.querySelector('.close-modal');
+  if (!burger || !nav) return;
+
+  burger.setAttribute('role', 'button');
+  burger.setAttribute('tabindex', '0');
+  burger.setAttribute('aria-label', 'Відкрити меню');
+  burger.setAttribute('aria-controls', 'primary-navigation');
+  burger.setAttribute('aria-expanded', 'false');
+  nav.id = 'primary-navigation';
+
+  const setMenu = (open) => {
+    burger.classList.toggle('active', open);
+    nav.classList.toggle('active', open);
+    document.body.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Закрити меню' : 'Відкрити меню');
+  };
+  const toggleMenu = () => setMenu(!nav.classList.contains('active'));
+
+  burger.addEventListener('click', toggleMenu);
+  burger.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      toggleMenu();
+    }
+  });
+  nav.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setMenu(false));
+  });
+  document.addEventListener('click', (event) => {
+    if (nav.classList.contains('active') && !nav.contains(event.target) && !burger.contains(event.target)) setMenu(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      if (nav.classList.contains('active')) {
+        setMenu(false);
+        burger.focus();
+      }
+      if (modal && modal.classList.contains('open') && typeof window.closeModal === 'function') window.closeModal();
+    }
+  });
+
+  const enhanceCards = () => {
+    document.querySelectorAll('#car-grid .car-card').forEach((card) => {
+      if (card.dataset.mobileEnhanced) return;
+      card.dataset.mobileEnhanced = 'true';
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('role', 'button');
+      const title = card.querySelector('.car-model')?.textContent?.trim() || 'Автомобіль';
+      card.setAttribute('aria-label', 'Відкрити деталі: ' + title);
+      card.addEventListener('keydown', (event) => {
+        if (event.target !== card) return;
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          card.click();
+        }
+      });
+    });
+  };
+  enhanceCards();
+  const grid = document.getElementById('car-grid');
+  if (grid && 'MutationObserver' in window) {
+    new MutationObserver(enhanceCards).observe(grid, { childList: true });
+  }
+
+  if (close) {
+    close.setAttribute('role', 'button');
+    close.setAttribute('tabindex', '0');
+    close.setAttribute('aria-label', 'Закрити вікно автомобіля');
+    close.addEventListener('keydown', (event) => {
+      if ((event.key === 'Enter' || event.key === ' ') && modal?.classList.contains('open')) {
+        event.preventDefault();
+        if (typeof window.closeModal === 'function') window.closeModal();
+      }
+    });
+  }
+
+  const prev = document.querySelector('.prev-btn');
+  const next = document.querySelector('.next-btn');
+  if (prev) prev.setAttribute('aria-label', 'Попереднє фото');
+  if (next) next.setAttribute('aria-label', 'Наступне фото');
+
+  const gallery = document.querySelector('.modal-gallery');
+  if (gallery) {
+    let startX = 0, startY = 0;
+    gallery.addEventListener('touchstart', (event) => {
+      if (event.touches.length !== 1) return;
+      startX = event.touches[0].clientX;
+      startY = event.touches[0].clientY;
+    }, { passive: true });
+    gallery.addEventListener('touchend', (event) => {
+      if (!modal?.classList.contains('open') || !event.changedTouches.length) return;
+      const dx = event.changedTouches[0].clientX - startX;
+      const dy = event.changedTouches[0].clientY - startY;
+      if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+      const control = dx < 0 ? next : prev;
+      if (control) control.click();
+    }, { passive: true });
+  }
+
+  if (modal && 'MutationObserver' in window) {
+    new MutationObserver(() => {
+      const isOpen = modal.classList.contains('open');
+      modal.setAttribute('aria-hidden', String(!isOpen));
+      if (isOpen) close?.focus();
+    }).observe(modal, { attributes: true, attributeFilter: ['class'] });
+    modal.setAttribute('aria-hidden', 'true');
+  }
+
+  document.querySelectorAll('.filter-btn').forEach((button) => {
+    button.setAttribute('type', 'button');
+  });
+})();
