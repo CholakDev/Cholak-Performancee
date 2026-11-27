@@ -96,7 +96,7 @@ img { max-width: 100%; }
     margin-top: var(--mobile-header); align-items: flex-end;
   }
   .video-wrap {
-    background: #050505 url("IMG/back.jpg") center 54% / cover no-repeat;
+    background: #050505 url("IMG/back2.jpg") center 54% / cover no-repeat;
   }
   .video-wrap video { display: none !important; }
   .overlay {
