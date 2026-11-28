@@ -1,30 +1,3 @@
-const burger = document.querySelector('.burger-menu');
-const nav = document.querySelector('.navbar');
-const links = document.querySelectorAll('.nav-link');
-
-if (burger) {
-    burger.addEventListener('click', () => {
-        burger.classList.toggle('active');
-        nav.classList.toggle('active');
-        
-        
-        if (nav.classList.contains('active')) {
-            document.body.style.overflow = 'hidden';
-        } else {
-            document.body.style.overflow = 'auto';
-        }
-    });
-
-   
-    links.forEach(link => {
-        link.addEventListener('click', () => {
-            burger.classList.remove('active');
-            nav.classList.remove('active');
-            document.body.style.overflow = 'auto';
-        });
-    });
-}
-
 window.addEventListener('scroll', function() {
     const header = document.querySelector('.header');
     if (header) { 
